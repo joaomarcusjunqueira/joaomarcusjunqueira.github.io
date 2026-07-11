@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>João Marcus Junqueira — Analista de Dados | SQL · Power BI · Excel</title>
-<meta name="description" content="Portfólio de João Marcus Junqueira, Assistente de Dados na SuperFrete. Análises de funil, KPIs e dashboards com SQL, Power BI e Excel." />
+<meta name="description" content="Portfólio de João Marcus Junqueira, Assistente de Dados na SuperFrete. Análises de funil, KPIs, clusters e dashboards com SQL, Power BI, Python e Excel." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -22,8 +22,8 @@
     --gray-soft:#ECEDEA;
     --red:#C23B2A;
     --radius:10px;
-    --font-display:'Archivo Black','Arial Black',system-ui,sans-serif;
-    --font-body:'Archivo',system-ui,-apple-system,sans-serif;
+    --font-display:'Archivo Black','Arial Black','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+    --font-body:'Archivo','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,-apple-system,sans-serif;
     --font-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -47,11 +47,19 @@
 
   /* ---------- top strip ---------- */
   .topbar{border-bottom:2px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:50}
-  .topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .topbar-inner{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
   .topbar .code{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .topnav{display:flex;gap:20px;flex-wrap:wrap}
   .topnav a{font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
   .topnav a:hover{border-bottom-color:var(--green);color:var(--green)}
+  .lang-switch{display:flex;gap:6px}
+  .lang-switch button{
+    font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.05em;
+    border:2px solid var(--line);background:var(--card);color:var(--ink);
+    padding:5px 10px;border-radius:6px;cursor:pointer;transition:transform .1s ease;
+  }
+  .lang-switch button:hover{transform:translate(-1px,-1px)}
+  .lang-switch button.active{background:var(--ink);color:var(--paper)}
 
   /* ---------- hero label ---------- */
   .hero{padding:56px 0 40px}
@@ -106,7 +114,7 @@
     font-family:var(--font-mono);font-size:13.5px;font-weight:600;letter-spacing:.03em;
     text-decoration:none;text-transform:uppercase;
     padding:12px 20px;border:2px solid var(--line);border-radius:8px;
-    transition:transform .12s ease, box-shadow .12s ease;display:inline-block;background:var(--card)
+    transition:transform .12s ease, box-shadow .12s ease;display:inline-block;background:var(--card);cursor:pointer
   }
   .btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
   .btn-solid{background:var(--ink);color:var(--paper)}
@@ -201,12 +209,18 @@
 
 <div class="topbar">
   <div class="container topbar-inner">
-    <span class="code">JMJ · LAVRAS/MG · BR &nbsp;→&nbsp; DESTINO: SEU TIME DE DADOS</span>
+    <span class="code" data-i18n="top.code">JMJ · LAVRAS/MG · BR → DESTINO: SEU TIME DE DADOS</span>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language / 语言">
+      <button type="button" data-lang="pt" class="active">PT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="zh">中文</button>
+    </div>
     <nav class="topnav" aria-label="Navegação principal">
-      <a href="#projetos">Projetos</a>
-      <a href="#trajetoria">Trajetória</a>
-      <a href="#competencias">Competências</a>
-      <a href="#contato">Contato</a>
+      <a href="#projetos" data-i18n="nav.proj">Projetos</a>
+      <a href="#trajetoria" data-i18n="nav.path">Trajetória</a>
+      <a href="#competencias" data-i18n="nav.skill">Competências</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
     </nav>
   </div>
 </div>
@@ -215,47 +229,47 @@
   <div class="container">
     <div class="label-card">
       <div class="label-top">
-        <span class="tag">Etiqueta de apresentação · frete grátis para recrutadores</span>
+        <span class="tag" data-i18n="hero.tag">Etiqueta de apresentação · frete grátis para recrutadores</span>
         <div class="barcode-wrap" aria-hidden="true">
           <div class="barcode"></div>
           <span class="num">JMJ 0331 2026 BR</span>
         </div>
       </div>
       <div class="label-main">
-        <p class="eyebrow">Remetente</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Remetente</p>
         <h1>João Marcus<br />Junqueira</h1>
-        <p class="hero-sub">
+        <p class="hero-sub" data-i18n="hero.sub">
           Assistente de Dados na <strong>SuperFrete</strong>, em rota para <strong>Analista de Dados Júnior</strong>.
           Transformo dados de logística e e-commerce em decisões de negócio: funil de conversão,
           KPIs, segmentação de clientes e dashboards que as áreas realmente usam.
         </p>
         <div class="declared">
-          <span class="tag">Conteúdo declarado</span>
+          <span class="tag" data-i18n="declared.tag">Conteúdo declarado</span>
           <div class="chips">
             <span class="chip">SQL</span>
             <span class="chip">Power BI · DAX</span>
-            <span class="chip">Excel avançado</span>
+            <span class="chip" data-i18n="chip.excel">Excel avançado</span>
             <span class="chip">R</span>
             <span class="chip">Python</span>
-            <span class="chip">Análise de clusters</span>
+            <span class="chip" data-i18n="chip.clusters">Análise de clusters</span>
             <span class="chip">EDA</span>
-            <span class="chip">Data cleaning</span>
-            <span class="chip">KPIs &amp; funil</span>
-            <span class="chip">Storytelling com dados</span>
+            <span class="chip" data-i18n="chip.clean">Data cleaning</span>
+            <span class="chip" data-i18n="chip.kpi">KPIs &amp; funil</span>
+            <span class="chip" data-i18n="chip.story">Storytelling com dados</span>
           </div>
         </div>
       </div>
       <div class="label-foot">
         <div class="ctas">
-          <a class="btn btn-solid" href="#projetos">Ver projetos</a>
+          <a class="btn btn-solid" href="#projetos" data-i18n="cta.view">Ver projetos</a>
           <a class="btn" href="https://www.linkedin.com/in/joaomarcusjunqueira" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href="https://github.com/joaomarcusjunqueira" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="mailto:joaomarcus2012@gmail.com">E-mail</a>
+          <a class="btn" href="mailto:joaomarcus2012@gmail.com" data-i18n="cta.mail">E-mail</a>
         </div>
-        <span class="stamp">Disponível p/ vagas Jr</span>
+        <span class="stamp" data-i18n="stamp">Disponível p/ vagas Jr</span>
       </div>
     </div>
-    <p class="hero-note">// entrega em todo o Brasil — remoto, híbrido ou presencial (Lavras/MG)</p>
+    <p class="hero-note" data-i18n="hero.note">// entrega em todo o Brasil — remoto, híbrido ou presencial (Lavras/MG)</p>
   </div>
 </header>
 
@@ -263,9 +277,9 @@
   <section class="section" id="projetos">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Rastreio de projetos</p>
-        <h2>Projetos</h2>
-        <p class="section-desc">
+        <p class="eyebrow" data-i18n="proj.eyebrow">Rastreio de projetos</p>
+        <h2 data-i18n="proj.h">Projetos</h2>
+        <p class="section-desc" data-i18n="proj.desc">
           Cada projeto sai com código de rastreio: repositório público, README com as decisões
           de análise e resultado documentado. Status atualizado conforme a entrega avança.
         </p>
@@ -274,10 +288,10 @@
       <article class="project featured reveal">
         <div class="project-top">
           <span class="p-code">SF-FUNIL-700K</span>
-          <span class="status st-done">Entregue</span>
+          <span class="status st-done" data-i18n="status.done">Entregue</span>
         </div>
-        <h3>Conversão do funil cotação → postagem em base de 700 mil+ usuários</h3>
-        <p>
+        <h3 data-i18n="p1.h">Conversão do funil cotação → postagem em base de 700 mil+ usuários</h3>
+        <p data-i18n="p1.desc">
           Case profissional na SuperFrete: análise ponta a ponta de um segmento de usuários fora do perfil ideal,
           da limpeza da base (incluindo identificação e remoção de bots e correção de problemas de formatação numérica)
           à segmentação por região do CEP, efeito de preço e distância da rota, e latência entre a primeira cotação
@@ -285,18 +299,18 @@
           usado como apoio à decisão pelas áreas de negócio.
         </p>
         <div class="stack">
-          <span>SQL</span><span>R</span><span>Excel</span><span>Análise de funil</span><span>Data quality</span>
+          <span>SQL</span><span>R</span><span>Excel</span><span data-i18n="tag.funnel">Análise de funil</span><span data-i18n="tag.quality">Data quality</span>
         </div>
-        <p class="p-foot"><span class="locked">// dados internos e confidenciais — método e resultados detalhados em entrevista</span></p>
+        <p class="p-foot"><span class="locked" data-i18n="p1.foot">// dados internos e confidenciais — método e resultados detalhados em entrevista</span></p>
       </article>
 
       <article class="project reveal">
         <div class="project-top">
           <span class="p-code">UFLA-TCC-0002</span>
-          <span class="status st-transit">Em trânsito</span>
+          <span class="status st-transit" data-i18n="status.transit">Em trânsito</span>
         </div>
-        <h3>Alocação de recursos públicos nos municípios mineiros: análise por função de governo — TCC (UFLA)</h3>
-        <p>
+        <h3 data-i18n="p2.h">Alocação de recursos públicos nos municípios mineiros: análise por função de governo — TCC (UFLA)</h3>
+        <p data-i18n="p2.desc">
           Pesquisa descritiva e quantitativa sobre como os 853 municípios de Minas Gerais distribuem a
           despesa liquidada per capita entre as funções de governo (FINBRA/Siconfi, exercícios de 2023 a
           2025 analisados separadamente). Além da estatística descritiva, aplica análise de agrupamentos
@@ -305,26 +319,26 @@
           Execução em Python: pandas, NumPy, SciPy e scikit-learn.
         </p>
         <div class="stack">
-          <span>Python</span><span>scikit-learn</span><span>Clusters · Ward + K-means</span><span>Estatística descritiva</span><span>FINBRA/Siconfi</span>
+          <span>Python</span><span>scikit-learn</span><span data-i18n="tag.cluster">Clusters · Ward + K-means</span><span data-i18n="tag.stats">Estatística descritiva</span><span>FINBRA/Siconfi</span>
         </div>
-        <p class="p-foot"><a href="https://github.com/joaomarcusjunqueira/tcc-gastos-publicos-mg" target="_blank" rel="noopener">Acompanhar no GitHub →</a></p>
+        <p class="p-foot"><a href="https://github.com/joaomarcusjunqueira/tcc-gastos-publicos-mg" target="_blank" rel="noopener" data-i18n="foot.github">Acompanhar no GitHub →</a></p>
       </article>
 
       <article class="project reveal">
         <div class="project-top">
           <span class="p-code">BR-OLIST-0003</span>
-          <span class="status st-proc">Processando</span>
+          <span class="status st-proc" data-i18n="status.proc">Processando</span>
         </div>
-        <h3>Frete e entregas no e-commerce brasileiro — dataset público Olist</h3>
-        <p>
+        <h3 data-i18n="p3.h">Frete e entregas no e-commerce brasileiro — dataset público Olist</h3>
+        <p data-i18n="p3.desc">
           Análise de ~100 mil pedidos reais de e-commerce (dados públicos): custo de frete por estado e região,
           prazo prometido vs. prazo realizado, e o impacto do atraso na avaliação do cliente.
           Exploração em SQL e painel final em Power BI.
         </p>
         <div class="stack">
-          <span>SQL</span><span>Power BI</span><span>Dados públicos</span>
+          <span>SQL</span><span>Power BI</span><span data-i18n="tag.public">Dados públicos</span>
         </div>
-        <p class="p-foot"><a href="https://github.com/joaomarcusjunqueira" target="_blank" rel="noopener">Acompanhar no GitHub →</a></p>
+        <p class="p-foot"><a href="https://github.com/joaomarcusjunqueira" target="_blank" rel="noopener" data-i18n="foot.github2">Acompanhar no GitHub →</a></p>
       </article>
     </div>
   </section>
@@ -332,40 +346,40 @@
   <section class="section" id="trajetoria">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Histórico de movimentações</p>
-        <h2>Trajetória</h2>
-        <p class="section-desc">Do atendimento ao cliente à análise de dados — cada etapa somou leitura de negócio à leitura técnica.</p>
+        <p class="eyebrow" data-i18n="path.eyebrow">Histórico de movimentações</p>
+        <h2 data-i18n="path.h">Trajetória</h2>
+        <p class="section-desc" data-i18n="path.desc">Do atendimento ao cliente à análise de dados — cada etapa somou leitura de negócio à leitura técnica.</p>
       </div>
       <ul class="timeline reveal">
         <li class="tl-item next">
-          <span class="tl-date">Próximo destino</span>
-          <p class="tl-title">Analista de Dados Júnior <span class="org">· em rota</span></p>
-          <p class="tl-desc">BI, indicadores e análise de dados aplicada a negócios.</p>
+          <span class="tl-date" data-i18n="tl0.date">Próximo destino</span>
+          <p class="tl-title"><span data-i18n="tl0.h">Analista de Dados Júnior</span> <span class="org" data-i18n="tl0.org">· em rota</span></p>
+          <p class="tl-desc" data-i18n="tl0.desc">BI, indicadores e análise de dados aplicada a negócios.</p>
         </li>
         <li class="tl-item current">
-          <span class="tl-date">out/2025 — atual</span>
-          <p class="tl-title">Assistente de Dados <span class="org">· SuperFrete</span></p>
-          <p class="tl-desc">Dashboards em Power BI, tratamento e validação de bases, análises exploratórias, KPIs e análises executivas para as áreas comercial e de operações.</p>
+          <span class="tl-date" data-i18n="tl1.date">out/2025 — atual</span>
+          <p class="tl-title"><span data-i18n="tl1.h">Assistente de Dados</span> <span class="org">· SuperFrete</span></p>
+          <p class="tl-desc" data-i18n="tl1.desc">Dashboards em Power BI, tratamento e validação de bases, análises exploratórias, KPIs e análises executivas para as áreas comercial e de operações.</p>
         </li>
         <li class="tl-item">
-          <span class="tl-date">out/2023 — set/2025</span>
-          <p class="tl-title">Vendas Internas <span class="org">· SuperFrete</span></p>
-          <p class="tl-desc">CRM, análise de funil de vendas, segmentação de leads e métricas de prospecção, qualificação e conversão.</p>
+          <span class="tl-date" data-i18n="tl2.date">out/2023 — set/2025</span>
+          <p class="tl-title"><span data-i18n="tl2.h">Vendas Internas</span> <span class="org">· SuperFrete</span></p>
+          <p class="tl-desc" data-i18n="tl2.desc">CRM, análise de funil de vendas, segmentação de leads e métricas de prospecção, qualificação e conversão.</p>
         </li>
         <li class="tl-item">
-          <span class="tl-date">abr/2023 — out/2023</span>
-          <p class="tl-title">SDR — Desenvolvimento de Vendas <span class="org">· LC Engenharia e Energia Solar</span></p>
-          <p class="tl-desc">Pipeline B2B no HubSpot, segmentação de leads e priorização de contatos.</p>
+          <span class="tl-date" data-i18n="tl3.date">abr/2023 — out/2023</span>
+          <p class="tl-title"><span data-i18n="tl3.h">SDR — Desenvolvimento de Vendas</span> <span class="org">· LC Engenharia e Energia Solar</span></p>
+          <p class="tl-desc" data-i18n="tl3.desc">Pipeline B2B no HubSpot, segmentação de leads e priorização de contatos.</p>
         </li>
         <li class="tl-item">
-          <span class="tl-date">mai/2021 — nov/2022</span>
-          <p class="tl-title">Assistente Comercial <span class="org">· Bodipasa</span></p>
-          <p class="tl-desc">Organização de dados comerciais e apoio a orçamentos e propostas B2B.</p>
+          <span class="tl-date" data-i18n="tl4.date">mai/2021 — nov/2022</span>
+          <p class="tl-title"><span data-i18n="tl4.h">Assistente Comercial</span> <span class="org">· Bodipasa</span></p>
+          <p class="tl-desc" data-i18n="tl4.desc">Organização de dados comerciais e apoio a orçamentos e propostas B2B.</p>
         </li>
         <li class="tl-item">
-          <span class="tl-date">2015 — 2021</span>
-          <p class="tl-title">Vendas e atendimento <span class="org">· Fast Shop e AeC</span></p>
-          <p class="tl-desc">Origem da rota: vendas consultivas, metas e relacionamento com clientes.</p>
+          <span class="tl-date" data-i18n="tl5.date">2015 — 2021</span>
+          <p class="tl-title"><span data-i18n="tl5.h">Vendas e atendimento</span> <span class="org" data-i18n="tl5.org">· Fast Shop e AeC</span></p>
+          <p class="tl-desc" data-i18n="tl5.desc">Origem da rota: vendas consultivas, metas e relacionamento com clientes.</p>
         </li>
       </ul>
     </div>
@@ -374,31 +388,31 @@
   <section class="section" id="competencias">
     <div class="container">
       <div class="section-head reveal">
-        <p class="eyebrow">Declaração de conteúdo</p>
-        <h2>Competências</h2>
+        <p class="eyebrow" data-i18n="skills.eyebrow">Declaração de conteúdo</p>
+        <h2 data-i18n="skills.h">Competências</h2>
       </div>
       <dl class="skills reveal">
         <div class="skill-row">
-          <dt>Ferramentas</dt>
-          <dd>SQL · Power BI (DAX, dashboards, relatórios) · Excel avançado (tabelas dinâmicas, PROCV/XLOOKUP) · R (RStudio) · Python (pandas, NumPy, SciPy, scikit-learn)</dd>
+          <dt data-i18n="s1.dt">Ferramentas</dt>
+          <dd data-i18n="s1.dd">SQL · Power BI (DAX, dashboards, relatórios) · Excel avançado (tabelas dinâmicas, PROCV/XLOOKUP) · R (RStudio) · Python (pandas, NumPy, SciPy, scikit-learn)</dd>
         </div>
         <div class="skill-row">
-          <dt>Análise de dados</dt>
-          <dd>Análise exploratória (EDA) · tratamento, limpeza e validação de dados · qualidade de dados · KPIs e indicadores · funil de conversão · segmentação e comportamento de usuários · análise de agrupamentos (Ward e K-means)</dd>
+          <dt data-i18n="s2.dt">Análise de dados</dt>
+          <dd data-i18n="s2.dd">Análise exploratória (EDA) · tratamento, limpeza e validação de dados · qualidade de dados · KPIs e indicadores · funil de conversão · segmentação e comportamento de usuários · análise de agrupamentos (Ward e K-means)</dd>
         </div>
         <div class="skill-row">
-          <dt>BI &amp; visualização</dt>
-          <dd>Construção de dashboards · relatórios gerenciais · storytelling com dados · apresentações executivas</dd>
+          <dt data-i18n="s3.dt">BI &amp; visualização</dt>
+          <dd data-i18n="s3.dd">Construção de dashboards · relatórios gerenciais · storytelling com dados · apresentações executivas</dd>
         </div>
         <div class="skill-row">
-          <dt>CRM &amp; negócio</dt>
-          <dd>HubSpot · pipeline e funil comercial · prospecção e qualificação de leads · métricas de conversão</dd>
+          <dt data-i18n="s4.dt">CRM &amp; negócio</dt>
+          <dd data-i18n="s4.dd">HubSpot · pipeline e funil comercial · prospecção e qualificação de leads · métricas de conversão</dd>
         </div>
       </dl>
       <div style="margin-top:28px" class="reveal">
         <div class="edu">
-          <span class="tl-date">Formação · mar/2023 — 2027 (previsão)</span>
-          <p class="tl-title">Bacharelado em Administração Pública <span class="org">· Universidade Federal de Lavras (UFLA)</span></p>
+          <span class="tl-date" data-i18n="edu.date">Formação · mar/2023 — 2027 (previsão)</span>
+          <p class="tl-title" data-i18n="edu.h">Bacharelado em Administração Pública · Universidade Federal de Lavras (UFLA)</p>
         </div>
       </div>
     </div>
@@ -406,9 +420,9 @@
 
   <section class="contact" id="contato">
     <div class="container contact-card reveal">
-      <p class="eyebrow">Endereço de entrega</p>
-      <h2>Vamos conversar?</h2>
-      <p class="section-desc">Aberto a oportunidades de Analista de Dados Júnior e conversas sobre dados, BI e logística.</p>
+      <p class="eyebrow" data-i18n="contact.eyebrow">Endereço de entrega</p>
+      <h2 data-i18n="contact.h">Vamos conversar?</h2>
+      <p class="section-desc" data-i18n="contact.desc">Aberto a oportunidades de Analista de Dados Júnior e conversas sobre dados, BI e logística.</p>
       <a class="big-mail" href="mailto:joaomarcus2012@gmail.com">joaomarcus2012@gmail.com</a>
       <div class="contact-links">
         <a class="btn" href="https://www.linkedin.com/in/joaomarcusjunqueira" target="_blank" rel="noopener">LinkedIn</a>
@@ -422,16 +436,292 @@
 <footer>
   <div class="container foot-inner">
     <p>© 2026 João Marcus Junqueira · Lavras/MG</p>
-    <p>HTML puro — leve como um envelope</p>
+    <p data-i18n="foot.tag">HTML puro — leve como um envelope</p>
   </div>
 </footer>
 
 <script>
-  // Scroll reveal (respeita prefers-reduced-motion via CSS)
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+/*I18N_START*/
+const I18N = {
+  "pt": {
+    "_lang": "pt-BR",
+    "_title": "João Marcus Junqueira — Analista de Dados | SQL · Power BI · Excel",
+    "_desc": "Portfólio de João Marcus Junqueira, Assistente de Dados na SuperFrete. Análises de funil, KPIs, clusters e dashboards com SQL, Power BI, Python e Excel.",
+    "top.code": "JMJ · LAVRAS/MG · BR → DESTINO: SEU TIME DE DADOS",
+    "nav.proj": "Projetos", "nav.path": "Trajetória", "nav.skill": "Competências", "nav.contact": "Contato",
+    "hero.tag": "Etiqueta de apresentação · frete grátis para recrutadores",
+    "hero.eyebrow": "Remetente",
+    "hero.sub": "Assistente de Dados na <strong>SuperFrete</strong>, em rota para <strong>Analista de Dados Júnior</strong>. Transformo dados de logística e e-commerce em decisões de negócio: funil de conversão, KPIs, segmentação de clientes e dashboards que as áreas realmente usam.",
+    "declared.tag": "Conteúdo declarado",
+    "chip.excel": "Excel avançado", "chip.clusters": "Análise de clusters", "chip.clean": "Data cleaning", "chip.kpi": "KPIs & funil", "chip.story": "Storytelling com dados",
+    "cta.view": "Ver projetos", "cta.mail": "E-mail",
+    "stamp": "Disponível p/ vagas Jr",
+    "hero.note": "// entrega em todo o Brasil — remoto, híbrido ou presencial (Lavras/MG)",
+    "proj.eyebrow": "Rastreio de projetos", "proj.h": "Projetos",
+    "proj.desc": "Cada projeto sai com código de rastreio: repositório público, README com as decisões de análise e resultado documentado. Status atualizado conforme a entrega avança.",
+    "status.done": "Entregue", "status.transit": "Em trânsito", "status.proc": "Processando",
+    "p1.h": "Conversão do funil cotação → postagem em base de 700 mil+ usuários",
+    "p1.desc": "Case profissional na SuperFrete: análise ponta a ponta de um segmento de usuários fora do perfil ideal, da limpeza da base (incluindo identificação e remoção de bots e correção de problemas de formatação numérica) à segmentação por região do CEP, efeito de preço e distância da rota, e latência entre a primeira cotação e a primeira postagem. O resultado foi um diagnóstico acionável de onde o funil converte, onde trava e por quê, usado como apoio à decisão pelas áreas de negócio.",
+    "tag.funnel": "Análise de funil", "tag.quality": "Data quality",
+    "p1.foot": "// dados internos e confidenciais — método e resultados detalhados em entrevista",
+    "p2.h": "Alocação de recursos públicos nos municípios mineiros: análise por função de governo — TCC (UFLA)",
+    "p2.desc": "Pesquisa descritiva e quantitativa sobre como os 853 municípios de Minas Gerais distribuem a despesa liquidada per capita entre as funções de governo (FINBRA/Siconfi, exercícios de 2023 a 2025 analisados separadamente). Além da estatística descritiva, aplica análise de agrupamentos em duas etapas — método hierárquico de Ward e refinamento por K-means, com validação por silhueta média — para identificar perfis de alocação, com mapas sobre a malha municipal do IBGE. Execução em Python: pandas, NumPy, SciPy e scikit-learn.",
+    "tag.cluster": "Clusters · Ward + K-means", "tag.stats": "Estatística descritiva",
+    "foot.github": "Acompanhar no GitHub →", "foot.github2": "Acompanhar no GitHub →",
+    "p3.h": "Frete e entregas no e-commerce brasileiro — dataset público Olist",
+    "p3.desc": "Análise de ~100 mil pedidos reais de e-commerce (dados públicos): custo de frete por estado e região, prazo prometido vs. prazo realizado, e o impacto do atraso na avaliação do cliente. Exploração em SQL e painel final em Power BI.",
+    "tag.public": "Dados públicos",
+    "path.eyebrow": "Histórico de movimentações", "path.h": "Trajetória",
+    "path.desc": "Do atendimento ao cliente à análise de dados — cada etapa somou leitura de negócio à leitura técnica.",
+    "tl0.date": "Próximo destino", "tl0.h": "Analista de Dados Júnior", "tl0.org": "· em rota",
+    "tl0.desc": "BI, indicadores e análise de dados aplicada a negócios.",
+    "tl1.date": "out/2025 — atual", "tl1.h": "Assistente de Dados",
+    "tl1.desc": "Dashboards em Power BI, tratamento e validação de bases, análises exploratórias, KPIs e análises executivas para as áreas comercial e de operações.",
+    "tl2.date": "out/2023 — set/2025", "tl2.h": "Vendas Internas",
+    "tl2.desc": "CRM, análise de funil de vendas, segmentação de leads e métricas de prospecção, qualificação e conversão.",
+    "tl3.date": "abr/2023 — out/2023", "tl3.h": "SDR — Desenvolvimento de Vendas",
+    "tl3.desc": "Pipeline B2B no HubSpot, segmentação de leads e priorização de contatos.",
+    "tl4.date": "mai/2021 — nov/2022", "tl4.h": "Assistente Comercial",
+    "tl4.desc": "Organização de dados comerciais e apoio a orçamentos e propostas B2B.",
+    "tl5.date": "2015 — 2021", "tl5.h": "Vendas e atendimento", "tl5.org": "· Fast Shop e AeC",
+    "tl5.desc": "Origem da rota: vendas consultivas, metas e relacionamento com clientes.",
+    "skills.eyebrow": "Declaração de conteúdo", "skills.h": "Competências",
+    "s1.dt": "Ferramentas",
+    "s1.dd": "SQL · Power BI (DAX, dashboards, relatórios) · Excel avançado (tabelas dinâmicas, PROCV/XLOOKUP) · R (RStudio) · Python (pandas, NumPy, SciPy, scikit-learn)",
+    "s2.dt": "Análise de dados",
+    "s2.dd": "Análise exploratória (EDA) · tratamento, limpeza e validação de dados · qualidade de dados · KPIs e indicadores · funil de conversão · segmentação e comportamento de usuários · análise de agrupamentos (Ward e K-means)",
+    "s3.dt": "BI & visualização",
+    "s3.dd": "Construção de dashboards · relatórios gerenciais · storytelling com dados · apresentações executivas",
+    "s4.dt": "CRM & negócio",
+    "s4.dd": "HubSpot · pipeline e funil comercial · prospecção e qualificação de leads · métricas de conversão",
+    "edu.date": "Formação · mar/2023 — 2027 (previsão)",
+    "edu.h": "Bacharelado em Administração Pública · Universidade Federal de Lavras (UFLA)",
+    "contact.eyebrow": "Endereço de entrega", "contact.h": "Vamos conversar?",
+    "contact.desc": "Aberto a oportunidades de Analista de Dados Júnior e conversas sobre dados, BI e logística.",
+    "foot.tag": "HTML puro — leve como um envelope"
+  },
+  "en": {
+    "_lang": "en",
+    "_title": "João Marcus Junqueira — Data Analyst | SQL · Power BI · Excel",
+    "_desc": "Portfolio of João Marcus Junqueira, Data Assistant at SuperFrete. Funnel analysis, KPIs, clustering and dashboards with SQL, Power BI, Python and Excel.",
+    "top.code": "JMJ · LAVRAS/MG · BR → DESTINATION: YOUR DATA TEAM",
+    "nav.proj": "Projects", "nav.path": "Journey", "nav.skill": "Skills", "nav.contact": "Contact",
+    "hero.tag": "Introduction label · free shipping for recruiters",
+    "hero.eyebrow": "Sender",
+    "hero.sub": "Data Assistant at <strong>SuperFrete</strong>, en route to <strong>Junior Data Analyst</strong>. I turn logistics and e-commerce data into business decisions: conversion funnels, KPIs, customer segmentation and dashboards that teams actually use.",
+    "declared.tag": "Declared contents",
+    "chip.excel": "Advanced Excel", "chip.clusters": "Cluster analysis", "chip.clean": "Data cleaning", "chip.kpi": "KPIs & funnels", "chip.story": "Data storytelling",
+    "cta.view": "View projects", "cta.mail": "Email",
+    "stamp": "Open to Jr roles",
+    "hero.note": "// delivering across Brazil — remote, hybrid or on-site (Lavras/MG)",
+    "proj.eyebrow": "Project tracking", "proj.h": "Projects",
+    "proj.desc": "Every project ships with a tracking code: public repository, a README with the analytical decisions, and documented results. Status updated as delivery progresses.",
+    "status.done": "Delivered", "status.transit": "In transit", "status.proc": "Processing",
+    "p1.h": "Quote → shipment funnel conversion across a 700k+ user base",
+    "p1.desc": "Professional case at SuperFrete: end-to-end analysis of a user segment outside the ideal customer profile — from data cleaning (including bot identification and removal, and fixing number-format issues) to segmentation by postal-code region, price and route-distance effects, and latency between first quote and first shipment. The result was an actionable diagnosis of where the funnel converts, where it stalls and why, used to support business decisions.",
+    "tag.funnel": "Funnel analysis", "tag.quality": "Data quality",
+    "p1.foot": "// internal, confidential data — method and results detailed in an interview",
+    "p2.h": "Public resource allocation in Minas Gerais municipalities: an analysis by government function — Undergraduate thesis (UFLA)",
+    "p2.desc": "Descriptive, quantitative research on how the 853 municipalities of Minas Gerais allocate per-capita liquidated expenditure across government functions (FINBRA/Siconfi, fiscal years 2023–2025 analyzed separately). Beyond descriptive statistics, it applies two-stage cluster analysis — Ward's hierarchical method refined by K-means, validated by average silhouette — to identify allocation profiles, with maps over IBGE's municipal mesh. Built in Python: pandas, NumPy, SciPy and scikit-learn.",
+    "tag.cluster": "Clusters · Ward + K-means", "tag.stats": "Descriptive statistics",
+    "foot.github": "Follow on GitHub →", "foot.github2": "Follow on GitHub →",
+    "p3.h": "Freight and deliveries in Brazilian e-commerce — public Olist dataset",
+    "p3.desc": "Analysis of ~100k real e-commerce orders (public data): freight cost by state and region, promised vs. actual delivery time, and the impact of delays on customer reviews. Exploration in SQL and a final Power BI dashboard.",
+    "tag.public": "Public data",
+    "path.eyebrow": "Tracking history", "path.h": "Journey",
+    "path.desc": "From customer service to data analysis — every stage added business sense to technical skill.",
+    "tl0.date": "Next destination", "tl0.h": "Junior Data Analyst", "tl0.org": "· en route",
+    "tl0.desc": "BI, metrics and business-applied data analysis.",
+    "tl1.date": "Oct 2025 — present", "tl1.h": "Data Assistant",
+    "tl1.desc": "Power BI dashboards, data cleaning and validation, exploratory analysis, KPIs and executive-ready analyses for sales and operations.",
+    "tl2.date": "Oct 2023 — Sep 2025", "tl2.h": "Inside Sales",
+    "tl2.desc": "CRM, sales-funnel analysis, lead segmentation, and prospecting, qualification and conversion metrics.",
+    "tl3.date": "Apr 2023 — Oct 2023", "tl3.h": "SDR — Sales Development",
+    "tl3.desc": "B2B pipeline in HubSpot, lead segmentation and contact prioritization.",
+    "tl4.date": "May 2021 — Nov 2022", "tl4.h": "Sales Assistant",
+    "tl4.desc": "Organized sales data and supported B2B quotes and proposals.",
+    "tl5.date": "2015 — 2021", "tl5.h": "Sales & customer service", "tl5.org": "· Fast Shop and AeC",
+    "tl5.desc": "Route origin: consultative sales, targets and customer relationships.",
+    "skills.eyebrow": "Contents declaration", "skills.h": "Skills",
+    "s1.dt": "Tools",
+    "s1.dd": "SQL · Power BI (DAX, dashboards, reports) · Advanced Excel (pivot tables, VLOOKUP/XLOOKUP) · R (RStudio) · Python (pandas, NumPy, SciPy, scikit-learn)",
+    "s2.dt": "Data analysis",
+    "s2.dd": "Exploratory analysis (EDA) · data cleaning and validation · data quality · KPIs and metrics · conversion funnel · user segmentation and behavior · cluster analysis (Ward and K-means)",
+    "s3.dt": "BI & visualization",
+    "s3.dd": "Dashboard building · management reports · data storytelling · executive presentations",
+    "s4.dt": "CRM & business",
+    "s4.dd": "HubSpot · sales pipeline and funnel · lead prospecting and qualification · conversion metrics",
+    "edu.date": "Education · Mar 2023 — 2027 (expected)",
+    "edu.h": "B.A. in Public Administration · Federal University of Lavras (UFLA), Brazil",
+    "contact.eyebrow": "Delivery address", "contact.h": "Let's talk",
+    "contact.desc": "Open to Junior Data Analyst opportunities and conversations about data, BI and logistics.",
+    "foot.tag": "Pure HTML — light as an envelope"
+  },
+  "es": {
+    "_lang": "es",
+    "_title": "João Marcus Junqueira — Analista de Datos | SQL · Power BI · Excel",
+    "_desc": "Portafolio de João Marcus Junqueira, Asistente de Datos en SuperFrete. Análisis de embudo, KPIs, clusters y dashboards con SQL, Power BI, Python y Excel.",
+    "top.code": "JMJ · LAVRAS/MG · BR → DESTINO: TU EQUIPO DE DATOS",
+    "nav.proj": "Proyectos", "nav.path": "Trayectoria", "nav.skill": "Competencias", "nav.contact": "Contacto",
+    "hero.tag": "Etiqueta de presentación · envío gratis para reclutadores",
+    "hero.eyebrow": "Remitente",
+    "hero.sub": "Asistente de Datos en <strong>SuperFrete</strong>, en ruta hacia <strong>Analista de Datos Junior</strong>. Transformo datos de logística y e-commerce en decisiones de negocio: embudo de conversión, KPIs, segmentación de clientes y dashboards que las áreas realmente usan.",
+    "declared.tag": "Contenido declarado",
+    "chip.excel": "Excel avanzado", "chip.clusters": "Análisis de clusters", "chip.clean": "Limpieza de datos", "chip.kpi": "KPIs y embudo", "chip.story": "Storytelling con datos",
+    "cta.view": "Ver proyectos", "cta.mail": "E-mail",
+    "stamp": "Disponible p/ vacantes Jr",
+    "hero.note": "// entrega en todo Brasil — remoto, híbrido o presencial (Lavras/MG)",
+    "proj.eyebrow": "Seguimiento de proyectos", "proj.h": "Proyectos",
+    "proj.desc": "Cada proyecto sale con código de seguimiento: repositorio público, README con las decisiones de análisis y resultados documentados. Estado actualizado a medida que avanza la entrega.",
+    "status.done": "Entregado", "status.transit": "En tránsito", "status.proc": "Procesando",
+    "p1.h": "Conversión del embudo cotización → envío en una base de 700 mil+ usuarios",
+    "p1.desc": "Case profesional en SuperFrete: análisis de punta a punta de un segmento de usuarios fuera del perfil ideal — desde la limpieza de la base (incluida la identificación y remoción de bots y la corrección de problemas de formato numérico) hasta la segmentación por región de código postal, efectos de precio y distancia de ruta, y latencia entre la primera cotización y el primer envío. El resultado fue un diagnóstico accionable de dónde convierte el embudo, dónde se traba y por qué, usado como apoyo a la decisión por las áreas de negocio.",
+    "tag.funnel": "Análisis de embudo", "tag.quality": "Calidad de datos",
+    "p1.foot": "// datos internos y confidenciales — método y resultados detallados en entrevista",
+    "p2.h": "Asignación de recursos públicos en los municipios de Minas Gerais: un análisis por función de gobierno — Tesis de grado (UFLA)",
+    "p2.desc": "Investigación descriptiva y cuantitativa sobre cómo los 853 municipios de Minas Gerais distribuyen el gasto liquidado per cápita entre las funciones de gobierno (FINBRA/Siconfi, ejercicios 2023–2025 analizados por separado). Además de la estadística descriptiva, aplica análisis de clusters en dos etapas — método jerárquico de Ward y refinamiento por K-means, validado por silueta media — para identificar perfiles de asignación, con mapas sobre la malla municipal del IBGE. Ejecución en Python: pandas, NumPy, SciPy y scikit-learn.",
+    "tag.cluster": "Clusters · Ward + K-means", "tag.stats": "Estadística descriptiva",
+    "foot.github": "Seguir en GitHub →", "foot.github2": "Seguir en GitHub →",
+    "p3.h": "Flete y entregas en el e-commerce brasileño — dataset público Olist",
+    "p3.desc": "Análisis de ~100 mil pedidos reales de e-commerce (datos públicos): costo del flete por estado y región, plazo prometido vs. realizado y el impacto del retraso en la calificación del cliente. Exploración en SQL y panel final en Power BI.",
+    "tag.public": "Datos públicos",
+    "path.eyebrow": "Historial de movimientos", "path.h": "Trayectoria",
+    "path.desc": "De la atención al cliente al análisis de datos — cada etapa sumó lectura de negocio a la lectura técnica.",
+    "tl0.date": "Próximo destino", "tl0.h": "Analista de Datos Junior", "tl0.org": "· en ruta",
+    "tl0.desc": "BI, indicadores y análisis de datos aplicado a negocios.",
+    "tl1.date": "oct/2025 — actual", "tl1.h": "Asistente de Datos",
+    "tl1.desc": "Dashboards en Power BI, tratamiento y validación de bases, análisis exploratorios, KPIs y análisis ejecutivos para las áreas comercial y de operaciones.",
+    "tl2.date": "oct/2023 — sep/2025", "tl2.h": "Ventas Internas",
+    "tl2.desc": "CRM, análisis de embudo de ventas, segmentación de leads y métricas de prospección, calificación y conversión.",
+    "tl3.date": "abr/2023 — oct/2023", "tl3.h": "SDR — Desarrollo de Ventas",
+    "tl3.desc": "Pipeline B2B en HubSpot, segmentación de leads y priorización de contactos.",
+    "tl4.date": "may/2021 — nov/2022", "tl4.h": "Asistente Comercial",
+    "tl4.desc": "Organización de datos comerciales y apoyo a presupuestos y propuestas B2B.",
+    "tl5.date": "2015 — 2021", "tl5.h": "Ventas y atención al cliente", "tl5.org": "· Fast Shop y AeC",
+    "tl5.desc": "Origen de la ruta: ventas consultivas, metas y relación con clientes.",
+    "skills.eyebrow": "Declaración de contenido", "skills.h": "Competencias",
+    "s1.dt": "Herramientas",
+    "s1.dd": "SQL · Power BI (DAX, dashboards, informes) · Excel avanzado (tablas dinámicas, BUSCARV/XLOOKUP) · R (RStudio) · Python (pandas, NumPy, SciPy, scikit-learn)",
+    "s2.dt": "Análisis de datos",
+    "s2.dd": "Análisis exploratorio (EDA) · tratamiento, limpieza y validación de datos · calidad de datos · KPIs e indicadores · embudo de conversión · segmentación y comportamiento de usuarios · análisis de clusters (Ward y K-means)",
+    "s3.dt": "BI y visualización",
+    "s3.dd": "Construcción de dashboards · informes gerenciales · storytelling con datos · presentaciones ejecutivas",
+    "s4.dt": "CRM y negocio",
+    "s4.dd": "HubSpot · pipeline y embudo comercial · prospección y calificación de leads · métricas de conversión",
+    "edu.date": "Formación · mar/2023 — 2027 (previsto)",
+    "edu.h": "Licenciatura en Administración Pública · Universidad Federal de Lavras (UFLA), Brasil",
+    "contact.eyebrow": "Dirección de entrega", "contact.h": "¿Hablamos?",
+    "contact.desc": "Abierto a oportunidades como Analista de Datos Junior y a conversar sobre datos, BI y logística.",
+    "foot.tag": "HTML puro — ligero como un sobre"
+  },
+  "zh": {
+    "_lang": "zh-CN",
+    "_title": "João Marcus Junqueira — 数据分析师 | SQL · Power BI · Excel",
+    "_desc": "João Marcus Junqueira 的作品集：SuperFrete 数据助理。使用 SQL、Power BI、Python 与 Excel 进行漏斗分析、KPI、聚类与仪表盘搭建。",
+    "top.code": "JMJ · 巴西 LAVRAS/MG → 目的地：您的数据团队",
+    "nav.proj": "项目", "nav.path": "履历", "nav.skill": "技能", "nav.contact": "联系",
+    "hero.tag": "自我介绍面单 · 招聘官免运费",
+    "hero.eyebrow": "寄件人",
+    "hero.sub": "<strong>SuperFrete</strong>（巴西物流科技公司）数据助理，正在迈向<strong>初级数据分析师</strong>。我将物流与电商数据转化为业务决策：转化漏斗、KPI、客户细分，以及团队真正会用的仪表盘。",
+    "declared.tag": "申报内容",
+    "chip.excel": "Excel 高级", "chip.clusters": "聚类分析", "chip.clean": "数据清洗", "chip.kpi": "KPI 与漏斗", "chip.story": "数据叙事",
+    "cta.view": "查看项目", "cta.mail": "邮箱",
+    "stamp": "开放初级职位机会",
+    "hero.note": "// 服务巴西全境 — 远程、混合或现场（Lavras/MG）",
+    "proj.eyebrow": "项目追踪", "proj.h": "项目",
+    "proj.desc": "每个项目都附带追踪码：公开代码仓库、记录分析决策的 README 以及成果文档。状态随交付进度更新。",
+    "status.done": "已送达", "status.transit": "运输中", "status.proc": "处理中",
+    "p1.h": "报价 → 寄件转化漏斗分析（70万+ 用户数据）",
+    "p1.desc": "SuperFrete 实战项目：对非理想客户画像用户群的端到端分析——从数据清洗（识别并剔除机器人账号、修正数字格式问题），到按邮编区域细分、价格与路线距离效应，以及首次报价到首次寄件的时延分析。产出可执行的诊断：漏斗在哪里转化、在哪里受阻、原因何在，为业务决策提供支持。",
+    "tag.funnel": "漏斗分析", "tag.quality": "数据质量",
+    "p1.foot": "// 内部保密数据 — 方法与结果可在面试中详述",
+    "p2.h": "米纳斯吉拉斯州各市公共资源配置：按政府职能的分析 — 本科毕业论文（UFLA）",
+    "p2.desc": "对米纳斯吉拉斯州 853 个市如何在各政府职能间配置人均已核实支出（FINBRA/Siconfi，2023–2025 财年分别分析）开展的描述性定量研究。除描述性统计外，采用两阶段聚类分析——Ward 层次法结合 K-means 精化，以平均轮廓系数验证——识别支出配置画像，并基于 IBGE 市级地理边界绘制地图。使用 Python 实现：pandas、NumPy、SciPy 与 scikit-learn。",
+    "tag.cluster": "聚类 · Ward + K-means", "tag.stats": "描述性统计",
+    "foot.github": "在 GitHub 上查看 →", "foot.github2": "在 GitHub 上查看 →",
+    "p3.h": "巴西电商运费与配送分析 — Olist 公开数据集",
+    "p3.desc": "分析约 10 万条真实电商订单（公开数据）：分州与区域的运费成本、承诺时效与实际时效对比，以及延迟对客户评分的影响。使用 SQL 探索，最终交付 Power BI 仪表盘。",
+    "tag.public": "公开数据",
+    "path.eyebrow": "物流轨迹", "path.h": "履历",
+    "path.desc": "从客户服务到数据分析——每一步都让业务理解与技术能力相互叠加。",
+    "tl0.date": "下一站", "tl0.h": "初级数据分析师", "tl0.org": "· 途中",
+    "tl0.desc": "BI、指标体系与面向业务的数据分析。",
+    "tl1.date": "2025年10月 — 至今", "tl1.h": "数据助理",
+    "tl1.desc": "Power BI 仪表盘、数据清洗与校验、探索性分析、KPI，以及面向商务与运营团队的高管级分析。",
+    "tl2.date": "2023年10月 — 2025年9月", "tl2.h": "内部销售",
+    "tl2.desc": "CRM、销售漏斗分析、线索细分，以及拓客、资格审查与转化指标。",
+    "tl3.date": "2023年4月 — 2023年10月", "tl3.h": "SDR — 销售开发代表",
+    "tl3.desc": "HubSpot B2B 管道管理、线索细分与联系人优先级排序。",
+    "tl4.date": "2021年5月 — 2022年11月", "tl4.h": "商务助理",
+    "tl4.desc": "商务数据整理，支持 B2B 报价与提案。",
+    "tl5.date": "2015 — 2021", "tl5.h": "销售与客服", "tl5.org": "· Fast Shop 与 AeC",
+    "tl5.desc": "路线起点：顾问式销售、业绩目标与客户关系。",
+    "skills.eyebrow": "内容申报", "skills.h": "技能",
+    "s1.dt": "工具",
+    "s1.dd": "SQL · Power BI（DAX、仪表盘、报表）· Excel 高级（数据透视表、VLOOKUP/XLOOKUP）· R（RStudio）· Python（pandas、NumPy、SciPy、scikit-learn）",
+    "s2.dt": "数据分析",
+    "s2.dd": "探索性数据分析（EDA）· 数据清洗与校验 · 数据质量 · KPI 与指标 · 转化漏斗 · 用户细分与行为分析 · 聚类分析（Ward 与 K-means）",
+    "s3.dt": "BI 与可视化",
+    "s3.dd": "仪表盘搭建 · 管理报表 · 数据叙事 · 高管演示",
+    "s4.dt": "CRM 与业务",
+    "s4.dd": "HubSpot · 商务管道与漏斗 · 线索拓展与资格审查 · 转化指标",
+    "edu.date": "教育背景 · 2023年3月 — 2027年（预计）",
+    "edu.h": "公共管理学士 · 拉夫拉斯联邦大学（UFLA），巴西",
+    "contact.eyebrow": "收件地址", "contact.h": "聊一聊？",
+    "contact.desc": "开放初级数据分析师职位机会，欢迎交流数据、BI 与物流话题。",
+    "foot.tag": "纯 HTML — 轻如信封"
+  }
+};
+/*I18N_END*/
+
+const HTML_KEYS = new Set(["hero.sub"]);
+const LANGS = ["pt", "en", "es", "zh"];
+
+function setLang(lang) {
+  const t = I18N[lang] || I18N.pt;
+  document.documentElement.lang = t._lang;
+  document.title = t._title;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute("content", t._desc);
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    const value = t[key];
+    if (value == null) return;
+    if (HTML_KEYS.has(key)) el.innerHTML = value;
+    else el.textContent = value;
+  });
+
+  document.querySelectorAll(".lang-switch button").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+  });
+
+  try {
+    const url = new URL(window.location);
+    if (lang === "pt") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+  } catch (e) { /* ambientes restritos: segue sem atualizar a URL */ }
+}
+
+document.querySelectorAll(".lang-switch button").forEach((b) => {
+  b.addEventListener("click", () => setLang(b.getAttribute("data-lang")));
+});
+
+(function init() {
+  let lang = "pt";
+  try {
+    const p = new URLSearchParams(window.location.search).get("lang");
+    if (LANGS.includes(p)) lang = p;
+  } catch (e) { /* segue com pt */ }
+  if (lang !== "pt") setLang(lang);
+})();
+
+// Scroll reveal (respeita prefers-reduced-motion via CSS)
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 </script>
 
 </body>
